@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Profile Page - Redesigned</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Section */
+        .header {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .company-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .company-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .status-badge {
+            background: #10b981;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+            border: 1px solid #d1d5db;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        /* Metrics Dashboard */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .metric-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #3b82f6;
+            margin-bottom: 4px;
+        }
+
+        .metric-label {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            background: white;
+            border-radius: 8px;
+            padding: 0;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 16px 24px;
+            text-align: center;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .nav-tab.active {
+            border-bottom-color: #3b82f6;
+            background: #f8fafc;
+        }
+
+        .nav-tab:hover {
+            background: #f8fafc;
+        }
+
+        .tab-count {
+            background: #e5e7eb;
+            color: #374151;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-left: 8px;
+        }
+
+        /* Content Area */
+        .content-area {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            min-height: 400px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Overview Tab */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        .recent-activity {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 32px;
+            height: 32px;
+            background: #3b82f6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        /* Contacts Tab */
+        .contact-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .contact-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .contact-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+        }
+
+        .contact-info h4 {
+            margin-bottom: 4px;
+        }
+
+        .contact-role {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* Jobs Tab */
+        .job-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .job-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.2s;
+        }
+
+        .job-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .job-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .job-status {
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-open {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-closed {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .job-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .job-detail {
+            font-size: 14px;
+        }
+
+        .job-detail strong {
+            color: #374151;
+        }
+
+        /* Search and Filter */
+        .search-filter {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .filter-select {
+            padding: 10px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background: white;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .company-info {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+
+            .quick-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-filter {
+                flex-direction: column;
+            }
+        }
+
+        /* Utility Classes */
+        .text-sm { font-size: 14px; }
+        .text-gray { color: #6b7280; }
+        .mb-4 { margin-bottom: 16px; }
+        .mb-2 { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="company-info">
+                <div>
+                    <h1 class="company-name">TechCorp Solutions</h1>
+                    <span class="status-badge">Active</span>
+                </div>
+                <div class="quick-actions">
+                    <button class="btn btn-primary" onclick="logCall()">
+                        📞 Log Call
+                    </button>
+                    <button class="btn btn-secondary" onclick="addJob()">
+                        ➕ Add Job
+                    </button>
+                    <button class="btn btn-secondary" onclick="addContact()">
+                        👤 Add Contact
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Metrics Dashboard -->
+            <div class="metrics">
+                <div class="metric-card">
+                    <div class="metric-number">12</div>
+                    <div class="metric-label">Active Jobs</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-number">8</div>
+                    <div class="metric-label">Total Contacts</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-number">45</div>
+                    <div class="metric-label">Candidates Submitted</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-number">23</div>
+                    <div class="metric-label">Activities This Month</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="switchTab('overview')">
+                Overview <span class="tab-count">All</span>
+            </div>
+            <div class="nav-tab" onclick="switchTab('contacts')">
+                Contacts <span class="tab-count">8</span>
+            </div>
+            <div class="nav-tab" onclick="switchTab('jobs')">
+                Jobs <span class="tab-count">12</span>
+            </div>
+            <div class="nav-tab" onclick="switchTab('candidates')">
+                Candidates <span class="tab-count">45</span>
+            </div>
+            <div class="nav-tab" onclick="switchTab('activities')">
+                Activities <span class="tab-count">23</span>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Overview Tab -->
+            <div id="overview" class="tab-content active">
+                <div class="overview-grid">
+                    <div>
+                        <h3 class="mb-4">Recent Activity</h3>
+                        <div class="recent-activity">
+                            <div class="activity-item">
+                                <div class="activity-icon">📞</div>
+                                <div>
+                                    <div><strong>Call logged</strong> with Ashwani</div>
+                                    <div class="text-sm text-gray">2 hours ago</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">💼</div>
+                                <div>
+                                    <div><strong>New job posted</strong> - Senior Developer</div>
+                                    <div class="text-sm text-gray">1 day ago</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">👤</div>
+                                <div>
+                                    <div><strong>Candidate submitted</strong> - Ashish</div>
+                                    <div class="text-sm text-gray">2 days ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="mb-4">Quick Actions</h3>
+                        <div style="display: grid; gap: 12px;">
+                            <button class="btn btn-primary" onclick="logCall()">📞 Log Call</button>
+                            <button class="btn btn-secondary" onclick="addJob()">💼 Add Job</button>
+                            <button class="btn btn-secondary" onclick="addContact()">👤 Add Contact</button>
+                            <button class="btn btn-secondary" onclick="viewReports()">📊 View Reports</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contacts Tab -->
+            <div id="contacts" class="tab-content">
+                <div class="search-filter">
+                    <input type="text" class="search-input" placeholder="Search contacts...">
+                    <select class="filter-select">
+                        <option>All Roles</option>
+                        <option>Hiring Manager</option>
+                        <option>HR Contact</option>
+                        <option>Technical Lead</option>
+                    </select>
+                </div>
+                
+                <div class="contact-list">
+                    <div class="contact-card">
+                        <div class="contact-info">
+                            <h4>Nitish</h4>
+                            <div class="contact-role">Hiring Manager</div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="btn btn-secondary" onclick="callContact('Nitish')">📞</button>
+                            <button class="btn btn-secondary" onclick="emailContact('Nitish')">✉️</button>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-info">
+                            <h4>Aryan</h4>
+                            <div class="contact-role">HR Director</div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="btn btn-secondary" onclick="callContact('Aryan')">📞</button>
+                            <button class="btn btn-secondary" onclick="emailContact('Aryan')">✉️</button>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-info">
+                            <h4>Prince</h4>
+                            <div class="contact-role">Technical Lead</div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="btn btn-secondary" onclick="callContact('Prince')">📞</button>
+                            <button class="btn btn-secondary" onclick="emailContact('Prince')">✉️</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jobs Tab -->
+            <div id="jobs" class="tab-content">
+                <div class="search-filter">
+                    <input type="text" class="search-input" placeholder="Search jobs...">
+                    <select class="filter-select">
+                        <option>All Status</option>
+                        <option>Open</option>
+                        <option>Closed</option>
+                        <option>On Hold</option>
+                    </select>
+                </div>
+                
+                <div class="job-list">
+                    <div class="job-card">
+                        <div class="job-header">
+                            <h3 class="job-title">Senior Frontend Developer</h3>
+                            <span class="job-status status-open">Open</span>
+                        </div>
+                        <div class="job-details">
+                            <div class="job-detail">
+                                <strong>Location:</strong> India, CA
+                            </div>
+                            <div class="job-detail">
+                                <strong>Salary:</strong> Rs.120k - Rs.150k
+                            </div>
+                            <div class="job-detail">
+                                <strong>Candidates:</strong> 8 submitted
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="btn btn-primary" onclick="viewJob('Senior Frontend Developer')">View Details</button>
+                            <button class="btn btn-secondary" onclick="editJob('Senior Frontend Developer')">Edit</button>
+                        </div>
+                    </div>
+                    
+                    <div class="job-card">
+                        <div class="job-header">
+                            <h3 class="job-title">Product Manager</h3>
+                            <span class="job-status status-open">Open</span>
+                        </div>
+                        <div class="job-details">
+                            <div class="job-detail">
+                                <strong>Location:</strong> Remote
+                            </div>
+                            <div class="job-detail">
+                                <strong>Salary:</strong> Rs.100k - Rs.130k
+                            </div>
+                            <div class="job-detail">
+                                <strong>Candidates:</strong> 12 submitted
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="btn btn-primary" onclick="viewJob('Product Manager')">View Details</button>
+                            <button class="btn btn-secondary" onclick="editJob('Product Manager')">Edit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Candidates Tab -->
+            <div id="candidates" class="tab-content">
+                <div class="search-filter">
+                    <input type="text" class="search-input" placeholder="Search candidates...">
+                    <select class="filter-select">
+                        <option>All Status</option>
+                        <option>Submitted</option>
+                        <option>Interviewing</option>
+                        <option>Hired</option>
+                        <option>Rejected</option>
+                    </select>
+                </div>
+                
+                <div style="text-align: center; padding: 40px; color: #6b7280;">
+                    <h3>Candidate Management</h3>
+                    <p>View and manage all candidates submitted to this company's jobs.</p>
+                    <button class="btn btn-primary" onclick="viewCandidates()">View All Candidates</button>
+                </div>
+            </div>
+
+            <!-- Activities Tab -->
+            <div id="activities" class="tab-content">
+                <div class="search-filter">
+                    <input type="text" class="search-input" placeholder="Search activities...">
+                    <select class="filter-select">
+                        <option>All Types</option>
+                        <option>Calls</option>
+                        <option>Emails</option>
+                        <option>Notes</option>
+                        <option>Meetings</option>
+                    </select>
+                </div>
+                
+                <div style="text-align: center; padding: 40px; color: #6b7280;">
+                    <h3>Activity History</h3>
+                    <p>Track all interactions and activities with this company.</p>
+                    <button class="btn btn-primary" onclick="viewActivities()">View All Activities</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab switching functionality
+            function switchTab(tabName) {
+                // Hide all tab contents
+                const tabContents = document.querySelectorAll('.tab-content');
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Remove active class from all tabs
+                const tabs = document.querySelectorAll('.nav-tab');
+                tabs.forEach(tab => tab.classList.remove('active'));
+                
+                // Show selected tab content
+                document.getElementById(tabName).classList.add('active');
+                
+                // Add active class to clicked tab
+                event.currentTarget.classList.add('active');
+            }
+
+            // Button toggling functionality
+            function setupButtonToggles() {
+                const allButtons = document.querySelectorAll('.btn');
+                
+                allButtons.forEach(button => {
+                    button.addEventListener('click', function(e) {
+                        // Skip if button has data-no-toggle attribute
+                        if (this.hasAttribute('data-no-toggle')) return;
+                        
+                        // For primary buttons, toggle between primary and secondary
+                        if (this.classList.contains('btn-primary')) {
+                            this.classList.remove('btn-primary');
+                            this.classList.add('btn-secondary');
+                        } 
+                        // For secondary buttons, toggle between secondary and primary
+                        else if (this.classList.contains('btn-secondary')) {
+                            this.classList.remove('btn-secondary');
+                            this.classList.add('btn-primary');
+                        }
+                        
+                        // Toggle active state
+                        this.classList.toggle('active');
+                        
+                        // Add ripple effect
+                        createRippleEffect(this, e);
+                    });
+                });
+            }
+
+            // Ripple effect for buttons
+            function createRippleEffect(button, event) {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple-effect');
+                
+                // Position the ripple at click location
+                const rect = button.getBoundingClientRect();
+                const x = event.clientX - rect.left;
+                const y = event.clientY - rect.top;
+                
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                
+                button.appendChild(ripple);
+                
+                // Remove ripple after animation
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            }
+
+            // Initialize tab functionality
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('onclick').match(/'([^']+)'/)[1];
+                    switchTab(tabName);
+                });
+            });
+
+            // Action functions
+            const actions = {
+                logCall: function() {
+                    alert('📞 Log Call functionality would open a quick call logging form here.');
+                },
+                addJob: function() {
+                    alert('💼 Add Job functionality would open a job creation form here.');
+                },
+                addContact: function() {
+                    alert('👤 Add Contact functionality would open a contact creation form here.');
+                },
+                viewReports: function() {
+                    alert('📊 Reports functionality would show company analytics and reports.');
+                },
+                callContact: function(name) {
+                    alert(`📞 Calling ${name}...`);
+                },
+                emailContact: function(name) {
+                    alert(`✉️ Opening email composer for ${name}...`);
+                },
+                viewJob: function(jobTitle) {
+                    alert(`Viewing details for: ${jobTitle}`);
+                },
+                editJob: function(jobTitle) {
+                    alert(`Editing job: ${jobTitle}`);
+                },
+                viewCandidates: function() {
+                    alert('Opening candidate management view...');
+                },
+                viewActivities: function() {
+                    alert('Opening activity history view...');
+                }
+            };
+
+            // Attach action handlers
+            function setupActionHandlers() {
+                // Quick action buttons
+                document.querySelectorAll('[onclick^="logCall"]').forEach(btn => {
+                    btn.addEventListener('click', actions.logCall);
+                });
+                document.querySelectorAll('[onclick^="addJob"]').forEach(btn => {
+                    btn.addEventListener('click', actions.addJob);
+                });
+                document.querySelectorAll('[onclick^="addContact"]').forEach(btn => {
+                    btn.addEventListener('click', actions.addContact);
+                });
+                document.querySelectorAll('[onclick^="viewReports"]').forEach(btn => {
+                    btn.addEventListener('click', actions.viewReports);
+                });
+                document.querySelectorAll('[onclick^="viewCandidates"]').forEach(btn => {
+                    btn.addEventListener('click', actions.viewCandidates);
+                });
+                document.querySelectorAll('[onclick^="viewActivities"]').forEach(btn => {
+                    btn.addEventListener('click', actions.viewActivities);
+                });
+
+                // Contact action buttons
+                document.querySelectorAll('[onclick^="callContact"]').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const name = this.getAttribute('onclick').match(/'([^']+)'/)[1];
+                        actions.callContact(name);
+                    });
+                });
+                document.querySelectorAll('[onclick^="emailContact"]').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const name = this.getAttribute('onclick').match(/'([^']+)'/)[1];
+                        actions.emailContact(name);
+                    });
+                });
+
+                // Job action buttons
+                document.querySelectorAll('[onclick^="viewJob"]').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const jobTitle = this.getAttribute('onclick').match(/'([^']+)'/)[1];
+                        actions.viewJob(jobTitle);
+                    });
+                });
+                document.querySelectorAll('[onclick^="editJob"]').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const jobTitle = this.getAttribute('onclick').match(/'([^']+)'/)[1];
+                        actions.editJob(jobTitle);
+                    });
+                });
+            }
+
+            // Keyboard navigation
+            function setupKeyboardNavigation() {
+                document.addEventListener('keydown', function(e) {
+                    if (e.ctrlKey || e.metaKey) {
+                        const tabs = {
+                            '1': 'overview',
+                            '2': 'contacts',
+                            '3': 'jobs',
+                            '4': 'candidates',
+                            '5': 'activities'
+                        };
+                        
+                        if (tabs[e.key]) {
+                            e.preventDefault();
+                            switchTab(tabs[e.key]);
+                            
+                            // Find and click the corresponding tab
+                            const tabElement = document.querySelector(`.nav-tab[onclick*="${tabs[e.key]}"]`);
+                            if (tabElement) {
+                                tabElement.click();
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Search functionality
+            function setupSearch() {
+                const searchInputs = document.querySelectorAll('.search-input');
+                searchInputs.forEach(input => {
+                    input.addEventListener('input', function() {
+                        const tabContent = this.closest('.tab-content');
+                        const searchTerm = this.value.toLowerCase();
+                        
+                        if (tabContent.id === 'contacts') {
+                            const contacts = tabContent.querySelectorAll('.contact-card');
+                            contacts.forEach(contact => {
+                                const name = contact.querySelector('h4').textContent.toLowerCase();
+                                contact.style.display = name.includes(searchTerm) ? 'flex' : 'none';
+                            });
+                        } else if (tabContent.id === 'jobs') {
+                            const jobs = tabContent.querySelectorAll('.job-card');
+                            jobs.forEach(job => {
+                                const title = job.querySelector('.job-title').textContent.toLowerCase();
+                                job.style.display = title.includes(searchTerm) ? 'block' : 'none';
+                            });
+                        }
+                    });
+                });
+            }
+
+            // Filter functionality
+            function setupFilters() {
+                const filterSelects = document.querySelectorAll('.filter-select');
+                filterSelects.forEach(select => {
+                    select.addEventListener('change', function() {
+                        const tabContent = this.closest('.tab-content');
+                        const filterValue = this.value;
+                        
+                        if (tabContent.id === 'contacts') {
+                            const contacts = tabContent.querySelectorAll('.contact-card');
+                            contacts.forEach(contact => {
+                                const role = contact.querySelector('.contact-role').textContent;
+                                contact.style.display = (filterValue === 'All Roles' || role.includes(filterValue)) ? 'flex' : 'none';
+                            });
+                        } else if (tabContent.id === 'jobs') {
+                            const jobs = tabContent.querySelectorAll('.job-card');
+                            jobs.forEach(job => {
+                                const status = job.querySelector('.job-status').classList;
+                                const statusMatch = 
+                                    filterValue === 'All Status' ||
+                                    (filterValue === 'Open' && status.contains('status-open')) ||
+                                    (filterValue === 'Closed' && status.contains('status-closed')) ||
+                                    (filterValue === 'On Hold' && status.contains('status-hold'));
+                                
+                                job.style.display = statusMatch ? 'block' : 'none';
+                            });
+                        }
+                    });
+                });
+            }
+
+            // Initialize all functionality
+            setupButtonToggles();
+            setupActionHandlers();
+            setupKeyboardNavigation();
+            setupSearch();
+            setupFilters();
+        });
+    </script>
+</body>
+</html>
